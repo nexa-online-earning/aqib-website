@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027 from Muhammad Aqib</title>
+<meta name="claude:search" content="A New Year 2027 greeting page from Muhammad Aqib with a countdown to midnight and fireworks. Tap anywhere to launch a firework.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800&family=Poppins:wght@800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eae8ff;--ink:#22185c;--gold:#9a5b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#140f3a;--ink:#f6f2ff;--gold:#ffc857}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#140f3a;--ink:#f6f2ff;--gold:#ffc857}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Fraunces,Georgia,serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:pointer}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;padding:24px;pointer-events:none}
+h1{font-size:clamp(2.2rem,9vw,4.5rem);font-weight:800;line-height:1.05}
+.year{font-size:clamp(5.5rem,30vw,13rem);font-weight:800;color:var(--gold);line-height:1}
+.name{white-space:nowrap;animation:pass 6s ease-in-out infinite;font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:clamp(1.5rem,6vw,2.4rem);margin:8px 0 24px}
+p{line-height:1.6;max-width:32ch;margin:0 auto 16px}
+#count{font-size:1.25rem;color:var(--gold);font-variant-numeric:tabular-nums}
+small{display:block;opacity:.75}
+body{background:linear-gradient(var(--bg) 45%,color-mix(in srgb,var(--bg),#ff4f81 35%))}
+.year{font-family:Poppins,Arial,sans-serif;font-weight:800;color:var(--gold);letter-spacing:-.02em;text-shadow:0 4px 24px #ffc85755}
+button{pointer-events:auto;font:800 1.05rem Fraunces,Georgia,serif;padding:14px 28px;margin:4px 0 16px;border:0;border-radius:99px;background:#ffc857;color:#22185c;cursor:pointer;box-shadow:0 0 28px #ffc85788}
+
+@keyframes pass{0%,35%{transform:translateX(0)}60%{transform:translateX(100vw)}60.01%{transform:translateX(-100vw)}85%,100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.name{animation:none}}
+.name{animation:pass 6s ease-in-out infinite,blink 6s linear infinite}
+@keyframes blink{0%,7%,13%,19%,25%,31%,88%,94%,100%{opacity:1}10%,22%,91%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.name{animation:none}}
+main{margin:auto 0}
+body{overflow:hidden auto;align-items:safe center}
+.year{font-size:min(30vw,18vh,13rem)}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <div lang="ar" dir="rtl" style="font:700 clamp(1.5rem,7vw,2.4rem)/1.8 Amiri,serif;color:var(--gold);margin-bottom:8px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>Happy New Year</h1>
+  <div class="year">2027</div>
+  <div class="name">Muhammad Aqib</div>
+  <p>May this new year bring you peace, good health, success and many reasons to smile.</p>
+  <p id="count" role="timer"></p>
+  <button id="wish">Open your wish</button>
+  <p id="msg" aria-live="polite"></p>
+  <small>Tap anywhere for fireworks</small>
+</main>
+<script>
+const c=document.getElementById('sky'),x=c.getContext('2d');
+let parts=[],rockets=[],stars=[],towers=[],W,H;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);stars=Array.from({length:90},()=>[Math.random()*W,Math.random()*H*.7,Math.random()*6]);towers=[];for(let t=0;t<W;){const w=28+Math.random()*40,h=30+Math.random()*H*.14,lit=[];for(let a=6;a<w-8;a+=10)for(let b=8;b<h-6;b+=14)if(Math.random()<.35)lit.push([a,b]);towers.push({t,w,h,lit});t+=w+2}}
+size();addEventListener('resize',size);
+const cols=['#ffb000','#ff4f81','#21b7a8','#7c6cff','#ff7a3d'];
+function boom(px,py){const col=cols[Math.random()*cols.length|0];for(let i=0;i<60;i++){const a=i/60*Math.PI*2,s=1+Math.random()*3.5;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,col})}}
+addEventListener('pointerdown',e=>boom(e.clientX,e.clientY));
+function draw(){x.clearRect(0,0,W,H);const now=Date.now()/600;x.fillStyle='#ffd98a';for(const [a,b,o] of stars){x.globalAlpha=.3+.3*Math.sin(now+o);x.fillRect(a,b,2,2)}x.globalAlpha=1;for(const k of towers){x.fillStyle='#0c0826';x.fillRect(k.t,H-k.h,k.w,k.h);x.fillStyle='#ffc857';for(const [a,b] of k.lit)x.fillRect(k.t+a,H-k.h+b,4,6)}rockets=rockets.filter(r=>{r.y-=9;x.fillStyle='#ffb000';x.fillRect(r.x,r.y,3,14);if(r.y>r.end)return true;boom(r.x,r.y);return false});parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.vx*=.98;p.vy*=.98;p.l-=.012;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(draw)}
+draw();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(()=>{if(!document.hidden)rockets.push({x:Math.random()*W,y:H,end:H*(.08+Math.random()*.45)})},900)}
+const wishes=['Aap ke tamam khwab poore hon.','Sehat aur khushiyan aap ke saath rahen.','Har mehnat ka behtareen sila mile.','Ghar mein sukoon aur mohabbat rahe.'];let n=0;
+document.getElementById('wish').onclick=()=>{document.getElementById('msg').textContent=wishes[n++%wishes.length];for(let i=0;i<4;i++)boom(Math.random()*W,Math.random()*H*.5)};
+const target=new Date(2027,0,1),el=document.getElementById('count');
+function tick(){let s=Math.ceil((target-Date.now())/1000);if(s<=0){el.textContent='2027 is here!';return}const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;el.textContent=(d?d+'d ':'')+h+'h '+m+'m '+s%60+'s to midnight'}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
